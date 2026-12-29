@@ -19,7 +19,7 @@ const allowedServices = new Set([
 ]);
 
 const defaultStore = {
-  gallerySchemaVersion: 2,
+  gallerySchemaVersion: 3,
   whatsappNumber: "917330638310",
   phoneNumbers: ["7330638310", "7418069310"],
   ownerName: "V. Deepika",
@@ -27,7 +27,7 @@ const defaultStore = {
   gallery: {
     makeup: [
       "images/makeup/image copy 3.png",
-      "images/makeup/image.png",
+      
       "images/makeup/image copy 2.png",
       "images/makeup/image copy.png",
       "images/makeup/image copy 4.png",
@@ -41,7 +41,7 @@ const defaultStore = {
       "images/mehndi/image copy 3.png",
       "images/mehndi/image copy 4.png",
       "images/mehndi/image copy 5.png",
-      "images/mehndi/image copy 6.png"
+      
     ],
     tailoring: [
       "images/tailoring/image.png",
@@ -50,7 +50,7 @@ const defaultStore = {
       "images/tailoring/image copy 3.png",
       "images/tailoring/image copy 4.png",
       "images/tailoring/image copy 5.png",
-      "images/tailoring/image copy 6.png"
+      
     ]
   },
   prices: {
@@ -75,14 +75,14 @@ if (!fs.existsSync(storeFile)) {
   if ((store.gallerySchemaVersion || 0) < defaultStore.gallerySchemaVersion) {
     const newGalleryPhotos = {
       makeup: ["images/makeup/image copy 6.png"],
-      mehndi: ["images/mehndi/image copy 5.png", "images/mehndi/image copy 6.png"],
-      tailoring: ["images/tailoring/image copy 5.png", "images/tailoring/image copy 6.png"]
+      mehndi: ["images/mehndi/image copy 5.png", ],
+      tailoring: ["images/tailoring/image copy 5.png", ]
     };
     for (const [category, photos] of Object.entries(newGalleryPhotos)) {
       const currentPhotos = Array.isArray(store.gallery?.[category]) ? store.gallery[category] : [];
       store.gallery[category] = [...new Set([...currentPhotos, ...photos])];
     }
-    store.gallerySchemaVersion = defaultStore.gallerySchemaVersion;
+    store.gallery.makeup = store.gallery.makeup.filter((image) => image !== "images/makeup/image.png");     store.gallery.mehndi = store.gallery.mehndi.filter((image) => image !== "images/mehndi/image copy 6.png");     store.gallery.tailoring = store.gallery.tailoring.filter((image) => image !== "images/tailoring/image copy 6.png");     store.gallerySchemaVersion = defaultStore.gallerySchemaVersion;
     fs.writeFileSync(storeFile, JSON.stringify(store, null, 2));
   }
 }
