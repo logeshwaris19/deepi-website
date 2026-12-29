@@ -2,12 +2,15 @@ const translations = {
     en: {
         home: "Home", about: "About", makeup: "Makeup", mehndi: "Mehndi",
         tailoring: "Tailoring", gallery: "Gallery", pricing: "Pricing",
+        brandSubtitle: "Beauty Parlour & Tailor",
         booking: "Booking", contact: "Contact",
         eyebrow: "BEAUTY • STYLE • ELEGANCE",
         heroTitle1: "Discover Your",
         heroTitle2: "Beautiful Look",
         heroText: "Professional makeup, beautiful mehndi designs and perfect tailoring for every special moment.",
         homeService: "Home Service Available",
+        homeServiceLabel: "Home service",
+        available: "Available",
         bridalReady: "Bridal Specialists",
         customFit: "Custom Fitting",
         bookAppointment: "Book Appointment",
@@ -15,10 +18,39 @@ const translations = {
         servicesText: "Beauty and fashion services carefully designed for you.",
         makeupTitle: "Makeup",
         makeupText: "Bridal makeup, party makeup, facial, threading and hair styling.",
+        bridalMakeupText: "Elegant bridal makeup for your special day.",
+        makeupProductsTitle: "Makeup Products",
+        makeupProductsText: "Professional makeup products and beauty tools.",
+        partyMakeupText: "Elegant makeup for celebrations and parties.",
+        traditionalMakeupTitle: "Traditional Makeup",
+        traditionalMakeupText: "Traditional makeup and jewelry styling for occasions.",
+        bridalSareeTitle: "Bridal Saree Look",
+        bridalSareeText: "Complete bridal makeup and saree styling.",
+        weddingMakeupTitle: "Wedding Makeup",
+        weddingMakeupText: "Traditional bridal styling with elegant jewelry.",
         mehndiTitle: "Mehndi",
         mehndiText: "Bridal, Arabic and traditional mehndi designs.",
+        bridalMehndiText: "Detailed designs created for brides.",
+        arabicMehndiText: "Elegant floral and flowing Arabic patterns.",
+        traditionalMehndiText: "Classic traditional henna designs.",
+        fullHandMehndiTitle: "Full Hand Mehndi",
+        fullHandMehndiText: "Beautiful full-hand artwork for celebrations.",
+        specialMehndiTitle: "Special Mehndi",
+        specialMehndiText: "Creative designs for festivals and functions.",
+        floralMehndiTitle: "Floral Palm Mehndi",
+        floralMehndiText: "Matching floral details with traditional patterns.",
         tailoringTitle: "Tailoring",
         tailoringText: "Beautiful blouse, frock and custom stitching.",
+        blouseStitchingText: "Custom blouse stitching and perfect fitting.",
+        frockStitchingText: "Beautiful frock designs made to your measurements.",
+        designerBlouseTitle: "Designer Blouse",
+        designerBlouseText: "Creative designer blouse stitching and finishes.",
+        customStitchingTitle: "Custom Stitching",
+        customStitchingText: "Tailored clothing based on your exact requirements.",
+        specialDesignsTitle: "Special Designs",
+        specialDesignsText: "Unique tailoring work for special occasions.",
+        festiveFrockTitle: "Festive Frock",
+        festiveFrockText: "Colorful custom-stitched festive wear.",
         explore: "Explore More",
         whyTitle: "Why Choose Deepi's?",
         professionalTitle: "Professional Service",
@@ -74,17 +106,23 @@ const translations = {
         mehndiPageTitle: "Beautiful Mehndi Designs",
         mehndiPageText: "Art that makes every occasion special",
         bookMehndi: "Book Mehndi",
-        bookTailoring: "Book Tailoring"
+        bookTailoring: "Book Tailoring",
+        bookingSaved: "Your booking was saved successfully.",
+        saving: "Saving...",
+        whatsappContinue: "Continue to WhatsApp"
     },
     ta: {
         home: "முகப்பு", about: "அறிமுகம்", makeup: "மேக்கப்", mehndi: "மெஹந்தி",
         tailoring: "தையல்", gallery: "கேலரி", pricing: "விலை",
+        brandSubtitle: "பியூட்டி பார்லர் & தையல்",
         booking: "முன்பதிவு", contact: "தொடர்பு",
         eyebrow: "அழகு • ஸ்டைல் • நேர்த்தி",
         heroTitle1: "உங்கள் அழகை",
         heroTitle2: "மெருகூட்டுங்கள்",
         heroText: "ஒவ்வொரு சிறப்பு நாளுக்கும் தொழில்முறை மேக்கப், அழகான மெஹந்தி மற்றும் சரியான தையல் சேவைகள்.",
         homeService: "வீட்டிற்கு சேவை உள்ளது",
+        homeServiceLabel: "வீட்டுச் சேவை",
+        available: "கிடைக்கும்",
         bridalReady: "மணப்பெண் மேக்கப் சிறப்பு",
         customFit: "அளவுக்கு தையல்",
         bookAppointment: "அப்பாயிண்ட்மென்ட் பதிவு",
@@ -92,10 +130,39 @@ const translations = {
         servicesText: "உங்களுக்காக கவனமாக தயாரிக்கப்பட்ட அழகு மற்றும் நாகரிக சேவைகள்.",
         makeupTitle: "மேக்கப்",
         makeupText: "மணப்பெண் மேக்கப், பார்ட்டி மேக்கப், ஃபேஷியல், த்ரெடிங் மற்றும் ஹேர் ஸ்டைல்.",
+        bridalMakeupText: "உங்கள் சிறப்பு நாளுக்கான அழகான மணப்பெண் மேக்கப்.",
+        makeupProductsTitle: "மேக்கப் பொருட்கள்",
+        makeupProductsText: "தொழில்முறை மேக்கப் பொருட்கள் மற்றும் அழகு சாதனங்கள்.",
+        partyMakeupText: "விழாக்கள் மற்றும் பார்ட்டிகளுக்கான நேர்த்தியான மேக்கப்.",
+        traditionalMakeupTitle: "பாரம்பரிய மேக்கப்",
+        traditionalMakeupText: "விழாக்களுக்கான பாரம்பரிய மேக்கப் மற்றும் நகை அலங்காரம்.",
+        bridalSareeTitle: "மணப்பெண் புடவை அலங்காரம்",
+        bridalSareeText: "மணப்பெண் மேக்கப் மற்றும் புடவை அலங்காரம்.",
+        weddingMakeupTitle: "திருமண மேக்கப்",
+        weddingMakeupText: "அழகான நகைகளுடன் பாரம்பரிய மணப்பெண் அலங்காரம்.",
         mehndiTitle: "மெஹந்தி",
         mehndiText: "மணப்பெண், அரபிக் மற்றும் பாரம்பரிய மெஹந்தி டிசைன்கள்.",
+        bridalMehndiText: "மணப்பெண்களுக்கான நுணுக்கமான மெஹந்தி டிசைன்கள்.",
+        arabicMehndiText: "அழகான மலர் மற்றும் அரபிக் மெஹந்தி டிசைன்கள்.",
+        traditionalMehndiText: "பாரம்பரியமான கிளாசிக் மருதாணி டிசைன்கள்.",
+        fullHandMehndiTitle: "முழு கை மெஹந்தி",
+        fullHandMehndiText: "விழாக்களுக்கான அழகான முழுக்கை மெஹந்தி.",
+        specialMehndiTitle: "சிறப்பு மெஹந்தி",
+        specialMehndiText: "பண்டிகை மற்றும் நிகழ்ச்சிகளுக்கான க்ரியேட்டிவ் டிசைன்கள்.",
+        floralMehndiTitle: "மலர் உள்ளங்கை மெஹந்தி",
+        floralMehndiText: "பாரம்பரிய டிசைன்களுடன் பொருத்தமான மலர் வடிவங்கள்.",
         tailoringTitle: "தையல்",
         tailoringText: "அழகான பிளவுஸ், ஃப்ராக் மற்றும் தனிப்பட்ட தையல்.",
+        blouseStitchingText: "அளவுக்கு ஏற்ற தனிப்பட்ட பிளவுஸ் தையல்.",
+        frockStitchingText: "உங்கள் அளவுக்கு அழகான ஃப்ராக் தையல்.",
+        designerBlouseTitle: "டிசைனர் பிளவுஸ்",
+        designerBlouseText: "க்ரியேட்டிவ் டிசைனர் பிளவுஸ் தையல் மற்றும் ஃபினிஷிங்.",
+        customStitchingTitle: "தனிப்பட்ட தையல்",
+        customStitchingText: "உங்கள் தேவைக்கேற்ப தைக்கப்படும் ஆடைகள்.",
+        specialDesignsTitle: "சிறப்பு டிசைன்கள்",
+        specialDesignsText: "சிறப்பு நிகழ்ச்சிகளுக்கான தனித்துவமான தையல்.",
+        festiveFrockTitle: "பண்டிகை ஃப்ராக்",
+        festiveFrockText: "வண்ணமயமான தனிப்பட்ட பண்டிகை ஆடைகள்.",
         explore: "மேலும் பார்க்க",
         whyTitle: "ஏன் டீபி'ஸ்?",
         professionalTitle: "தொழில்முறை சேவை",
@@ -151,11 +218,15 @@ const translations = {
         mehndiPageTitle: "அழகான மெஹந்தி டிசைன்கள்",
         mehndiPageText: "ஒவ்வொரு நிகழ்வையும் சிறப்பாக்கும் கலை",
         bookMehndi: "மெஹந்தி பதிவு",
-        bookTailoring: "தையல் பதிவு"
+        bookTailoring: "தையல் பதிவு",
+        bookingSaved: "உங்கள் முன்பதிவு வெற்றிகரமாக சேமிக்கப்பட்டது.",
+        saving: "சேமிக்கப்படுகிறது...",
+        whatsappContinue: "WhatsApp-க்கு தொடரவும்"
     }
 };
 
-const savedLanguage = localStorage.getItem("deepis-language") || "en";
+const storedLanguage = localStorage.getItem("deepis-language");
+const savedLanguage = storedLanguage === "ta" ? "ta" : "en";
 let currentLanguage = savedLanguage;
 
 function applyLanguage(language) {
@@ -217,7 +288,7 @@ if (dateInput) {
 }
 
 const form = document.getElementById("bookingForm");
-form?.addEventListener("submit", (event) => {
+form?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const name = document.getElementById("name").value.trim();
     const phone = document.getElementById("phone").value.trim();
@@ -228,34 +299,51 @@ form?.addEventListener("submit", (event) => {
         ? `வணக்கம்! அப்பாயிண்ட்மென்ட் பதிவு செய்ய விரும்புகிறேன்.\n\nபெயர்: ${name}\nதொலைபேசி: ${phone}\nசேவை: ${service}\nதேதி: ${date}\nசெய்தி: ${message}`
         : `Hello Deepi's! I want to book an appointment.\n\nName: ${name}\nPhone: ${phone}\nService: ${service}\nDate: ${date}\nMessage: ${message}`;
     const submitButton = form.querySelector('button[type="submit"]');
+    const whatsappWindow = window.open("about:blank", "_blank");
     submitButton.disabled = true;
-    submitButton.textContent = "Saving...";
+    submitButton.textContent = translations[currentLanguage].saving;
 
-    fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, service, date, message })
-    }).then(async (response) => {
+    try {
+        const response = await fetch("/api/bookings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, phone, service, date, message })
+        });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Unable to save booking");
-        return fetch("/api/config").then((configResponse) => configResponse.json()).then((config) => ({
-            whatsappNumber: config.whatsappNumber
-        }));
-    }).then(({ whatsappNumber }) => {
-        window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
+
+        const configResponse = await fetch("/api/config", { cache: "no-store" });
+        const config = await configResponse.json();
+        if (!configResponse.ok || !config.whatsappNumber) {
+            throw new Error("Booking saved, but WhatsApp could not be opened.");
+        }
+
+        const whatsappUrl = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(text)}`;
+        if (whatsappWindow) whatsappWindow.location.href = whatsappUrl;
         form.reset();
         const notice = document.getElementById("bookingNotice") || document.createElement("p");
         notice.id = "bookingNotice";
         notice.className = "booking-notice";
-        notice.textContent = "Your booking was sent and saved successfully.";
+        notice.textContent = translations[currentLanguage].bookingSaved;
         if (!notice.parentNode) form.append(notice);
-        submitButton.disabled = false;
-        submitButton.textContent = translations[currentLanguage].sendWhatsapp;
-    }).catch((error) => {
+        if (!whatsappWindow) {
+            const link = document.createElement("a");
+            link.href = whatsappUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = translations[currentLanguage].whatsappContinue;
+            notice.append(" ", link);
+        }
+    } catch (error) {
+        whatsappWindow?.close();
         submitButton.disabled = false;
         submitButton.textContent = translations[currentLanguage].sendWhatsapp;
         alert(error.message);
-    });
+        return;
+    }
+
+    submitButton.disabled = false;
+    submitButton.textContent = translations[currentLanguage].sendWhatsapp;
 });
 
 async function loadWebsiteConfig() {
@@ -266,6 +354,20 @@ async function loadWebsiteConfig() {
 
         const heroImage = document.querySelector(".hero-image img");
         if (heroImage && config.heroImage) heroImage.src = config.heroImage;
+
+        const ownerName = document.querySelector("[data-business-owner]");
+        if (ownerName && config.ownerName) ownerName.textContent = config.ownerName;
+
+        document.querySelectorAll("[data-business-phone]").forEach((phoneLink) => {
+            const phone = config.phoneNumbers?.[Number(phoneLink.dataset.businessPhone)];
+            if (!phone) return;
+            const internationalPhone = phone.length > 10 && phone.startsWith("91") ? `+${phone}` : `+91${phone}`;
+            phoneLink.href = `tel:${internationalPhone}`;
+            const localPhone = phone.startsWith("91") && phone.length === 12 ? phone.slice(2) : phone;
+            phoneLink.textContent = localPhone.length === 10
+                ? `${localPhone.slice(0, 5)} ${localPhone.slice(5)}`
+                : phone;
+        });
 
         document.querySelectorAll("[data-price]").forEach((element) => {
             const value = config.prices[element.dataset.price];

@@ -120,8 +120,12 @@ function bindBookingActions() {
     document.querySelectorAll(".delete-booking").forEach((button) => {
         button.addEventListener("click", async () => {
             if (!confirm("Delete this booking?")) return;
-            await api(`/api/bookings/${button.dataset.bookingId}`, { method: "DELETE" });
-            await loadBookings();
+            try {
+                await api(`/api/bookings/${button.dataset.bookingId}`, { method: "DELETE" });
+                await loadBookings();
+            } catch (error) {
+                alert(error.message);
+            }
         });
     });
 }
@@ -168,23 +172,48 @@ document.querySelectorAll("[data-upload-category]").forEach((input) => {
             alert("Please select an image file.");
             return;
         }
-        if (file.size > 1.5 * 1024 * 1024) {
-            alert("Choose an image smaller than 1.5 MB.");
+        if (file.size > 8 * 1024 * 1024) {
+            alert("Choose an image smaller than 8 MB.");
             input.value = "";
             return;
         }
-        const category = input.dataset.uploadCategory;
-        const dataUrl = await readFile(file);
-        config.gallery[category].push(dataUrl);
-        renderGalleryAdmin();
-        input.value = "";
+        try {
+            const category = input.dataset.uploadCategory;
+            const dataUrl = await readFile(file);
+            config.gallery[category].push(dataUrl);
+            renderGalleryAdmin();
+            input.value = "";
+        } catch (error) {
+            alert(error.message || "Unable to process this image.");
+        }
     });
 });
 
 function readFile(file) {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
+        reader.onload = () => {
+            const image = new Image();
+            image.onload = () => {
+                if (image.width * image.height > 40000000) {
+                    reject(new Error("This image has too many pixels to upload."));
+                    return;
+                }
+                const scale = Math.min(1, 1280 / Math.max(image.width, image.height));
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round(image.width * scale));
+                canvas.height = Math.max(1, Math.round(image.height * scale));
+                const context = canvas.getContext("2d");
+                if (!context) {
+                    reject(new Error("Unable to process this image in your browser."));
+                    return;
+                }
+                context.drawImage(image, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL("image/jpeg", 0.78));
+            };
+            image.onerror = () => reject(new Error("This image could not be opened."));
+            image.src = reader.result;
+        };
         reader.onerror = reject;
         reader.readAsDataURL(file);
     });
@@ -246,12 +275,17 @@ document.getElementById("savePrices").addEventListener("click", async () => {
 document.getElementById("heroUpload").addEventListener("change", async (event) => {
     const file = event.target.files[0];
     if (!file) return;
-    if (file.size > 1.5 * 1024 * 1024) {
-        alert("Choose an image smaller than 1.5 MB.");
+    if (file.size > 8 * 1024 * 1024) {
+        alert("Choose an image smaller than 8 MB.");
         event.target.value = "";
         return;
     }
-    config.heroImage = await readFile(file);
+    try {
+        config.heroImage = await readFile(file);
+    } catch (error) {
+        alert(error.message || "Unable to process this image.");
+        event.target.value = "";
+    }
 });
 
 document.getElementById("saveSettings").addEventListener("click", async () => {

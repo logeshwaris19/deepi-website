@@ -4,11 +4,19 @@ const path = require("path");
 const crypto = require("crypto");
 
 const root = __dirname;
-const dataDirectory = path.join(root, "data");
+const dataDirectory = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.join(root, "data");
 const storeFile = path.join(dataDirectory, "store.json");
 const port = Number(process.env.PORT) || 3000;
 const adminPassword = process.env.ADMIN_PASSWORD || "Deepi@2026";
 const sessions = new Map();
+const allowedServices = new Set([
+  "Bridal Makeup", "Party Makeup", "Facial & Threading", "Hair Styling",
+  "Bridal Mehndi", "Traditional Mehndi", "Blouse Stitching", "Frock Stitching",
+  "மணப்பெண் மேக்கப்", "பார்ட்டி மேக்கப்", "ஃபேஷியல் & த்ரெடிங்", "ஹேர் ஸ்டைல்",
+  "மணப்பெண் மெஹந்தி", "பாரம்பரிய மெஹந்தி", "பிளவுஸ் தையல்", "ஃப்ராக் தையல்"
+]);
 
 const defaultStore = {
   gallerySchemaVersion: 2,
@@ -165,16 +173,31 @@ const server = http.createServer(async (request, response) => {
       if (!body.name || !body.phone || !body.service || !body.date) {
         return sendJson(response, 400, { error: "Name, phone, service and date are required" });
       }
+      const name = String(body.name).trim();
+      const service = String(body.service).trim();
+      const date = String(body.date);
+      if (!name || name.length > 80) {
+        return sendJson(response, 400, { error: "Name must be between 1 and 80 characters" });
+      }
       if (!/^[0-9]{10}$/.test(String(body.phone).replace(/\D/g, ""))) {
         return sendJson(response, 400, { error: "Enter a valid 10-digit phone number" });
+      }
+      if (!allowedServices.has(service)) {
+        return sendJson(response, 400, { error: "Choose a valid service" });
+      }
+      const parsedDate = new Date(`${date}T00:00:00.000Z`);
+      const indiaToday = new Date(Date.now() + 330 * 60 * 1000).toISOString().slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsedDate.getTime()) ||
+          parsedDate.toISOString().slice(0, 10) !== date || date < indiaToday) {
+        return sendJson(response, 400, { error: "Choose a valid future appointment date" });
       }
       const store = readStore();
       const booking = {
         id: crypto.randomUUID(),
-        name: String(body.name).trim().slice(0, 80),
+        name,
         phone: String(body.phone).replace(/\D/g, "").slice(-10),
-        service: String(body.service).trim().slice(0, 120),
-        date: String(body.date).slice(0, 10),
+        service,
+        date,
         message: String(body.message || "").trim().slice(0, 500),
         status: "new",
         createdAt: new Date().toISOString()
@@ -214,19 +237,52 @@ const server = http.createServer(async (request, response) => {
 
       if (request.method === "PUT" && pathname === "/api/config") {
         const body = await readJson(request);
-        for (const key of ["ownerName", "whatsappNumber", "heroImage"]) {
-          if (typeof body[key] === "string") store[key] = body[key].trim();
+        if (typeof body.ownerName === "string") {
+          const ownerName = body.ownerName.trim();
+          if (!ownerName || ownerName.length > 80) {
+            return sendJson(response, 400, { error: "Owner name must be between 1 and 80 characters" });
+          }
+          store.ownerName = ownerName;
         }
-        if (Array.isArray(body.phoneNumbers)) store.phoneNumbers = body.phoneNumbers.slice(0, 5);
+        if (typeof body.whatsappNumber === "string") {
+          const whatsappNumber = body.whatsappNumber.replace(/\D/g, "");
+          if (whatsappNumber.length < 10 || whatsappNumber.length > 15) {
+            return sendJson(response, 400, { error: "Enter a valid WhatsApp number with country code" });
+          }
+          store.whatsappNumber = whatsappNumber;
+        }
+        if (typeof body.heroImage === "string") {
+          if (body.heroImage.length > 3 * 1024 * 1024) {
+            return sendJson(response, 400, { error: "Homepage image is too large" });
+          }
+          store.heroImage = body.heroImage;
+        }
+        if (Array.isArray(body.phoneNumbers)) {
+          const phoneNumbers = body.phoneNumbers.slice(0, 5).map((phone) => String(phone).replace(/\D/g, ""));
+          if (phoneNumbers.some((phone) => phone.length < 10 || phone.length > 15)) {
+            return sendJson(response, 400, { error: "Enter valid business phone numbers" });
+          }
+          store.phoneNumbers = phoneNumbers;
+        }
         if (body.gallery && typeof body.gallery === "object") {
           for (const category of ["makeup", "mehndi", "tailoring"]) {
             if (Array.isArray(body.gallery[category])) {
-              store.gallery[category] = body.gallery[category].slice(0, 30);
+              const images = body.gallery[category].slice(0, 30);
+              if (images.some((image) => typeof image !== "string" || image.length > 2 * 1024 * 1024)) {
+                return sendJson(response, 400, { error: "Gallery contains an invalid or oversized image" });
+              }
+              store.gallery[category] = images;
             }
           }
         }
         if (body.prices && typeof body.prices === "object") {
-          store.prices = { ...store.prices, ...body.prices };
+          for (const key of Object.keys(store.prices)) {
+            if (typeof body.prices[key] === "string") {
+              const price = body.prices[key].trim();
+              if (price.length > 80) return sendJson(response, 400, { error: "Each price must be 80 characters or fewer" });
+              store.prices[key] = price;
+            }
+          }
         }
         writeStore(store);
         return sendJson(response, 200, { success: true });
