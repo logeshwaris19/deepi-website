@@ -1,35 +1,47 @@
-# Deepi's Beauty Parlour & Tailor
+# 💄 Deepi’s Beauty Parlour & Tailor
 
-A responsive, bilingual (English and Tamil) website for makeup, mehndi, and tailoring services. Customers can browse services, view the gallery, check prices, and send appointment requests. The admin dashboard manages gallery photos, prices, business settings, and bookings.
+A modern, responsive website for **Deepi’s Beauty Parlour & Tailor**, showcasing beauty, fashion, and traditional services.
 
-- **Live website:** [deepi-beauty-parlour.onrender.com](https://deepi-beauty-parlour.onrender.com)
-- **Admin dashboard:** [Open admin](https://deepi-beauty-parlour.onrender.com/admin.html)
+## 🌸 About the Project
 
-## Features
+Deepi’s is a bilingual (Tamil and English) business website for makeup, mehndi, and tailoring services. Customers can explore services, view photos, check prices, and request appointments online.
 
-- English and Tamil language switcher
-- Light and dark themes
-- Responsive pages for home, about, makeup, mehndi, tailoring, gallery, pricing, booking, and contact
-- Admin dashboard for gallery photos, service prices, and business settings
-- Appointment requests saved to the admin inbox and opened in WhatsApp
-- Node.js HTTP server with JSON-based configuration and booking API
+🌐 **Live website:** [deepi-beauty-parlour.onrender.com](https://deepi-beauty-parlour.onrender.com)
 
-## Technology
+🔐 **Admin dashboard:** [Open admin](https://deepi-beauty-parlour.onrender.com/admin.html)
 
-- HTML, CSS, and browser JavaScript
-- Node.js (no third-party npm packages required)
-- JSON file for runtime configuration and booking storage
+## ✨ Features
+
+- 🏠 Home page with service highlights
+- 💄 Makeup services
+- 🌿 Mehndi designs and gallery
+- 🧵 Tailoring services
+- 🖼️ Service-specific photo galleries
+- 💰 Editable service prices
+- 📅 Appointment requests saved to the admin inbox and sent to WhatsApp
+- 📞 Business contact information
+- 🌙 Light and dark themes
+- 🌐 Tamil and English language support
+- 📱 Responsive mobile and desktop layouts
+- 🔧 Admin dashboard for photos, prices, bookings, and business settings
+
+## 🛠️ Technologies Used
+
+- HTML5 and CSS3
+- Browser JavaScript
+- Node.js HTTP server and JSON API
+- JSON file for runtime configuration and booking data
 - Render Blueprint for deployment
 
-## Project structure
+## 📂 Project Structure
 
 ```text
-.
+Deepi-Beauty-Parlour/
 ├── images/
 │   ├── makeup/
 │   ├── mehndi/
 │   └── tailoring/
-├── data/              # Runtime JSON store; not committed
+├── data/              # Runtime data; excluded from Git
 ├── about.html
 ├── admin.html
 ├── admin.js
@@ -41,21 +53,26 @@ A responsive, bilingual (English and Tamil) website for makeup, mehndi, and tail
 ├── mehndi.html
 ├── pricing.html
 ├── server.js          # Web server and API
-├── script.js          # Site behavior, theme, and translations
-├── style.css          # Shared responsive styles
+├── script.js          # Site behavior and translations
+├── style.css          # Shared responsive styles and themes
 ├── tailoring.html
+├── package.json
 └── render.yaml
 ```
 
-## Run locally
+## 🚀 Run Locally
 
-Install Node.js 20 or newer, then run:
+### Requirements
+
+- Node.js 20 or newer
+
+### Start the website
 
 ```bash
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) for the website or [http://localhost:3000/admin.html](http://localhost:3000/admin.html) for the admin dashboard.
+Open [http://localhost:3000](http://localhost:3000) to view the website. Open [http://localhost:3000/admin.html](http://localhost:3000/admin.html) for the admin dashboard.
 
 Set an admin password before starting the server.
 
@@ -72,23 +89,45 @@ npm start
 ADMIN_PASSWORD="choose-a-strong-password" npm start
 ```
 
-For local development only, the server has a fallback password of `Deepi@2026`. Always set your own password for a public deployment.
+For local development only, the server has a fallback password. Always set your own strong `ADMIN_PASSWORD` for a public deployment.
 
-## Deploy on Render
+## ☁️ Deploy on Render
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/logeshwaris19/deepi-website)
 
-1. Select the button and sign in to Render.
-2. Review the `deepi-beauty-parlour` web service configuration.
-3. Enter a strong value for the required `ADMIN_PASSWORD` environment variable.
-4. Deploy the Blueprint. Render will show the live `onrender.com` URL when deployment finishes.
+1. Select **Deploy to Render** and sign in to Render.
+2. Review the `deepi-beauty-parlour` service configuration.
+3. Set a strong `ADMIN_PASSWORD` when prompted.
+4. Deploy the Blueprint and open the `onrender.com` URL Render provides.
 
-## Storage and free-plan notes
+## ⚠️ Storage Note
 
-The current Render configuration uses a free instance with an ephemeral filesystem. Bookings, price edits, and uploaded gallery photos are stored in a JSON file and may be lost after a restart or redeployment. The free instance can also spin down when idle, which may delay its first response.
+The current Render free service uses an ephemeral filesystem. Bookings, price edits, and uploaded gallery photos may be lost after a restart or redeployment. The free instance may also spin down when idle, delaying its first response.
 
-Before relying on this site for real customer bookings, move mutable data to persistent storage, such as a managed database and image storage service, or use a plan with a persistent disk.
+For real customer bookings, configure persistent storage, such as a managed database and image storage service or a hosting plan with a persistent disk.
 
-## License
+## 🎯 Project Objectives
 
-This project is maintained for Deepi's Beauty Parlour & Tailor.
+- Create a professional online presence for a beauty and tailoring business.
+- Showcase services with relevant photos.
+- Make appointment requests easier for customers.
+- Provide a responsive experience in Tamil and English.
+
+## 🔮 Future Enhancements
+
+- Persistent database and image storage
+- Booking confirmation notifications
+- Customer reviews and testimonials
+- Online payment integration
+
+## 👩‍💻 Developer
+
+Developed by **Logeshwari S**.
+
+## 📄 License
+
+Created for Deepi’s Beauty Parlour & Tailor. All rights reserved.
+
+---
+
+⭐ If you like this project, consider starring the repository!
