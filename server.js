@@ -20,8 +20,8 @@ const allowedServices = new Set([
 
 const defaultStore = {
   gallerySchemaVersion: 3,
-  whatsappNumber: "917330638310",
-  phoneNumbers: ["7330638310", "7418069310"],
+  whatsappNumber: "917339639310",
+  phoneNumbers: ["7339639310", "7418069310"],
   ownerName: "V. Deepika",
   heroImage: "images/makeup/image copy 3.png",
   gallery: {
