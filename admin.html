@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepi's Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="index.html">Deepi's<small>Admin Dashboard</small></a>
+    <nav>
+        <a href="index.html">View Website</a>
+        <a href="booking.html">Booking Page</a>
+    </nav>
+</header>
+
+<main class="admin-shell">
+    <section id="loginPanel" class="form-section">
+        <h1>Admin Login</h1>
+        <form id="loginForm">
+            <label for="password">Password</label>
+            <input type="password" id="password" autocomplete="current-password" required>
+            <button class="btn" type="submit">Login</button>
+            <p id="loginError" class="form-error" hidden></p>
+        </form>
+    </section>
+
+    <section id="adminPanel" hidden>
+        <div class="admin-heading">
+            <div>
+                <p class="eyebrow">DEEPI'S CONTROL PANEL</p>
+                <h1>Website Management</h1>
+            </div>
+            <button id="logoutButton" class="outline-btn" type="button">Logout</button>
+        </div>
+
+        <div class="admin-tabs" role="tablist">
+            <button class="tab-button active" type="button" data-tab="bookingsTab">Bookings</button>
+            <button class="tab-button" type="button" data-tab="galleryTab">Gallery Photos</button>
+            <button class="tab-button" type="button" data-tab="pricesTab">Prices</button>
+            <button class="tab-button" type="button" data-tab="settingsTab">Settings</button>
+        </div>
+
+        <section class="admin-tab active" id="bookingsTab">
+            <div class="admin-section-heading">
+                <h2>Appointment Inbox</h2>
+                <button id="refreshBookings" class="outline-btn" type="button">Refresh</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Service</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="admin-tab" id="galleryTab">
+            <div class="admin-section-heading"><h2>Gallery Photos</h2></div>
+            <div class="gallery-admin-grid">
+                <article class="admin-card">
+                    <h3>Makeup Gallery</h3>
+                    <input type="file" accept="image/*" data-upload-category="makeup">
+                    <div class="photo-grid" data-photo-category="makeup"></div>
+                </article>
+                <article class="admin-card">
+                    <h3>Mehndi Gallery</h3>
+                    <input type="file" accept="image/*" data-upload-category="mehndi">
+                    <div class="photo-grid" data-photo-category="mehndi"></div>
+                </article>
+                <article class="admin-card">
+                    <h3>Tailoring Gallery</h3>
+                    <input type="file" accept="image/*" data-upload-category="tailoring">
+                    <div class="photo-grid" data-photo-category="tailoring"></div>
+                </article>
+            </div>
+            <button id="saveGallery" class="btn" type="button">Save Gallery</button>
+        </section>
+
+        <section class="admin-tab" id="pricesTab">
+            <div class="admin-section-heading"><h2>Service Prices</h2></div>
+            <div class="settings-grid" id="priceInputs"></div>
+            <button id="savePrices" class="btn" type="button">Save Prices</button>
+        </section>
+
+        <section class="admin-tab" id="settingsTab">
+            <div class="admin-section-heading"><h2>Business Settings</h2></div>
+            <div class="settings-grid">
+                <div><label for="ownerName">Owner Name</label><input id="ownerName" type="text"></div>
+                <div><label for="whatsappNumber">WhatsApp Number (country code, digits only)</label><input id="whatsappNumber" type="text" inputmode="numeric"></div>
+                <div><label for="phoneOne">Phone Number One</label><input id="phoneOne" type="text" inputmode="tel"></div>
+                <div><label for="phoneTwo">Phone Number Two</label><input id="phoneTwo" type="text" inputmode="tel"></div>
+                <div><label for="heroUpload">Homepage Hero Photo</label><input id="heroUpload" type="file" accept="image/*"></div>
+            </div>
+            <button id="saveSettings" class="btn" type="button">Save Settings</button>
+        </section>
+    </section>
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>

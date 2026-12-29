@@ -1,0 +1,10 @@
+{
+  "name": "deepis-beauty-parlour",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deepi's Beauty Parlour & Tailor website",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}
