@@ -3,6 +3,7 @@ services:
     name: deepi-beauty-parlour
     runtime: node
     plan: free
+    autoDeployTrigger: off
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /

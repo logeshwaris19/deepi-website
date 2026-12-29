@@ -11,8 +11,8 @@ Set `ADMIN_PASSWORD` in the environment before starting the server. If it is not
 
 ## Deploy on Render
 
-1. Open the Render Blueprint deployment flow for this repository.
-2. Connect the GitHub repository and select the `main` branch.
+1. Open [Deploy this project to Render](https://render.com/deploy?repo=https://github.com/logeshwaris19/deepi-website).
+2. Sign in to Render and authorize access to this public GitHub repository.
 3. Set a strong `ADMIN_PASSWORD` when prompted, then create the Blueprint.
 4. Render will provide the permanent `onrender.com` address after deployment.
 
