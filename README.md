@@ -1,19 +1,102 @@
-# Deepi's Beauty Parlour & Tailor
+# 💄 Deepi’s Beauty Parlour & Tailor
 
-## Run locally
+A modern, elegant and responsive business website for **Deepi’s Beauty Parlour & Tailor**, bringing beauty, fashion and traditional services together in one place.
 
-1. Install Node.js 20 or newer.
-2. Run `npm start` in this folder.
-3. Open `http://localhost:3000`.
-4. Open `/admin.html` to manage gallery photos, prices, business settings and bookings.
+## 🌸 About the Project
 
-Set `ADMIN_PASSWORD` in the environment before starting the server. If it is not set, the local development fallback is `Deepi@2026`.
+Deepi’s is a multi-page business website designed to showcase professional beauty services, beautiful Mehndi designs and tailoring services.
 
-## Deploy on Render
+The website provides customers with an easy way to explore services, view photos, check pricing and contact the business for appointments.
 
-1. Open [Deploy this project to Render](https://render.com/deploy?repo=https://github.com/logeshwaris19/deepi-website).
-2. Sign in to Render and authorize access to this public GitHub repository.
-3. Set a strong `ADMIN_PASSWORD` when prompted, then create the Blueprint.
-4. Render will provide the permanent `onrender.com` address after deployment.
+## ✨ Features
 
-The free service uses an ephemeral filesystem. The JSON booking/configuration store and uploaded gallery photos can be lost when the service restarts or redeploys. Use a persistent disk or managed database/object storage before relying on this site for real bookings.
+- 🏠 Attractive Home Page
+- 💄 Makeup Services
+- 🌿 Mehndi Designs Gallery
+- 🧵 Tailoring Services
+- 🖼️ Photo Gallery
+- 💰 Service Pricing
+- 📅 Online Booking Interface
+- 📞 Contact Information
+- 🌙 Light Mode and Dark Mode
+- ☀️ Sun Mode Theme
+- 🌐 Tamil and English Language Support
+- 📱 Fully Responsive Design
+- 🎨 Modern UI/UX Design
+
+## 🛠️ Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- Responsive Web Design
+- Google Fonts
+- Visual Studio Code
+
+## 📂 Project Structure
+
+```text
+Deepi-Beauty-Parlour/
+│
+├── index.html
+├── about.html
+├── makeup.html
+├── mehndi.html
+├── tailoring.html
+├── gallery.html
+├── pricing.html
+├── booking.html
+├── contact.html
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── script.js
+│
+├── images/
+│   ├── makeup/
+│   ├── mehndi/
+│   ├── tailoring/
+│   └── gallery/
+│
+└── README.md
+```
+
+## 🚀 How to Run the Project
+
+1. Download or clone this repository.
+2. Open the project folder in Visual Studio Code.
+3. Install the Live Server extension.
+4. Right-click `index.html`.
+5. Select **Open with Live Server**.
+6. View the website in your browser.
+
+## 🎯 Project Objectives
+
+- Create a professional online presence for a beauty and tailoring business.
+- Display services with relevant images.
+- Make appointment booking easier for customers.
+- Provide a simple and user-friendly experience.
+- Support both Tamil and English languages.
+
+## 🔮 Future Enhancements
+
+- Online payment integration.
+- Customer login and registration.
+- Admin dashboard.
+- Booking confirmation notifications.
+- Customer reviews and testimonials.
+- Database integration.
+
+## 👩‍💻 Developer
+
+**Developed with ❤️ by Logeshwari S**
+
+## 📄 License
+
+This project is developed for Deepi’s Beauty Parlour & Tailor. All rights reserved.
+
+---
+
+⭐ If you like this project, don't forget to star the repository!
