@@ -1,6 +1,6 @@
 # Deepi's Beauty Parlour & Tailor
 
-A bilingual (English and Tamil) website for makeup, mehndi, and tailoring services. Includes a responsive gallery, editable service prices, appointment requests, and an admin dashboard.
+A responsive, bilingual (English and Tamil) website for makeup, mehndi, and tailoring services. Customers can browse services, view the gallery, check prices, and send appointment requests. The admin dashboard manages gallery photos, prices, business settings, and bookings.
 
 - **Live website:** [deepi-beauty-parlour.onrender.com](https://deepi-beauty-parlour.onrender.com)
 - **Admin dashboard:** [Open admin](https://deepi-beauty-parlour.onrender.com/admin.html)
@@ -9,20 +9,47 @@ A bilingual (English and Tamil) website for makeup, mehndi, and tailoring servic
 
 - English and Tamil language switcher
 - Light and dark themes
-- Responsive layout for phones, tablets, and desktops
-- Separate makeup, mehndi, tailoring, pricing, and gallery pages
-- Admin dashboard to edit prices and gallery photos
+- Responsive pages for home, about, makeup, mehndi, tailoring, gallery, pricing, booking, and contact
+- Admin dashboard for gallery photos, service prices, and business settings
 - Appointment requests saved to the admin inbox and opened in WhatsApp
-- Business contact and homepage image settings
+- Node.js HTTP server with JSON-based configuration and booking API
+
+## Technology
+
+- HTML, CSS, and browser JavaScript
+- Node.js (no third-party npm packages required)
+- JSON file for runtime configuration and booking storage
+- Render Blueprint for deployment
+
+## Project structure
+
+```text
+.
+├── images/
+│   ├── makeup/
+│   ├── mehndi/
+│   └── tailoring/
+├── data/              # Runtime JSON store; not committed
+├── about.html
+├── admin.html
+├── admin.js
+├── booking.html
+├── contact.html
+├── gallery.html
+├── index.html
+├── makeup.html
+├── mehndi.html
+├── pricing.html
+├── server.js          # Web server and API
+├── script.js          # Site behavior, theme, and translations
+├── style.css          # Shared responsive styles
+├── tailoring.html
+└── render.yaml
+```
 
 ## Run locally
 
-### Requirements
-
-- Node.js 20 or newer
-- npm
-
-### Start the server
+Install Node.js 20 or newer, then run:
 
 ```bash
 npm start
@@ -56,23 +83,12 @@ For local development only, the server has a fallback password of `Deepi@2026`. 
 3. Enter a strong value for the required `ADMIN_PASSWORD` environment variable.
 4. Deploy the Blueprint. Render will show the live `onrender.com` URL when deployment finishes.
 
-## Storage notice
+## Storage and free-plan notes
 
 The current Render configuration uses a free instance with an ephemeral filesystem. Bookings, price edits, and uploaded gallery photos are stored in a JSON file and may be lost after a restart or redeployment. The free instance can also spin down when idle, which may delay its first response.
 
-Before using this site for real customer bookings, move mutable data to persistent storage, such as a managed database and image storage service, or use a plan with a persistent disk.
+Before relying on this site for real customer bookings, move mutable data to persistent storage, such as a managed database and image storage service, or use a plan with a persistent disk.
 
-## Project structure
+## License
 
-```text
-.
-├── images/          # Makeup, mehndi, and tailoring photos
-├── data/            # Runtime JSON store (not committed)
-├── admin.html       # Admin dashboard
-├── admin.js         # Admin dashboard behavior
-├── server.js        # Website server and API
-├── style.css        # Shared responsive styles and themes
-├── script.js        # Website behavior and translations
-├── render.yaml      # Render Blueprint configuration
-└── package.json
-```
+This project is maintained for Deepi's Beauty Parlour & Tailor.
