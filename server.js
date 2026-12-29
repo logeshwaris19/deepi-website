@@ -11,6 +11,7 @@ const adminPassword = process.env.ADMIN_PASSWORD || "Deepi@2026";
 const sessions = new Map();
 
 const defaultStore = {
+  gallerySchemaVersion: 2,
   whatsappNumber: "917330638310",
   phoneNumbers: ["7330638310", "7418069310"],
   ownerName: "V. Deepika",
@@ -22,21 +23,26 @@ const defaultStore = {
       "images/makeup/image copy 2.png",
       "images/makeup/image copy.png",
       "images/makeup/image copy 4.png",
-      "images/makeup/image copy 5.png"
+      "images/makeup/image copy 5.png",
+      "images/makeup/image copy 6.png"
     ],
     mehndi: [
       "images/mehndi/image.png",
       "images/mehndi/image copy.png",
       "images/mehndi/image copy 2.png",
       "images/mehndi/image copy 3.png",
-      "images/mehndi/image copy 4.png"
+      "images/mehndi/image copy 4.png",
+      "images/mehndi/image copy 5.png",
+      "images/mehndi/image copy 6.png"
     ],
     tailoring: [
       "images/tailoring/image.png",
       "images/tailoring/image copy.png",
       "images/tailoring/image copy 2.png",
       "images/tailoring/image copy 3.png",
-      "images/tailoring/image copy 4.png"
+      "images/tailoring/image copy 4.png",
+      "images/tailoring/image copy 5.png",
+      "images/tailoring/image copy 6.png"
     ]
   },
   prices: {
@@ -56,6 +62,21 @@ const defaultStore = {
 fs.mkdirSync(dataDirectory, { recursive: true });
 if (!fs.existsSync(storeFile)) {
   fs.writeFileSync(storeFile, JSON.stringify(defaultStore, null, 2));
+} else {
+  const store = JSON.parse(fs.readFileSync(storeFile, "utf8"));
+  if ((store.gallerySchemaVersion || 0) < defaultStore.gallerySchemaVersion) {
+    const newGalleryPhotos = {
+      makeup: ["images/makeup/image copy 6.png"],
+      mehndi: ["images/mehndi/image copy 5.png", "images/mehndi/image copy 6.png"],
+      tailoring: ["images/tailoring/image copy 5.png", "images/tailoring/image copy 6.png"]
+    };
+    for (const [category, photos] of Object.entries(newGalleryPhotos)) {
+      const currentPhotos = Array.isArray(store.gallery?.[category]) ? store.gallery[category] : [];
+      store.gallery[category] = [...new Set([...currentPhotos, ...photos])];
+    }
+    store.gallerySchemaVersion = defaultStore.gallerySchemaVersion;
+    fs.writeFileSync(storeFile, JSON.stringify(store, null, 2));
+  }
 }
 
 function readStore() {
