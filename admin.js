@@ -23,6 +23,7 @@ async function loadConfig() {
     document.getElementById("whatsappNumber").value = config.whatsappNumber || "";
     document.getElementById("phoneOne").value = config.phoneNumbers?.[0] || "";
     document.getElementById("phoneTwo").value = config.phoneNumbers?.[1] || "";
+    renderBookingPage();
     renderGalleryAdmin();
     renderPrices();
 }
@@ -85,7 +86,7 @@ async function loadBookings() {
                 <td>${escapeHtml(booking.name)}</td>
                 <td><a href="tel:+91${escapeHtml(booking.phone)}">${escapeHtml(booking.phone)}</a></td>
                 <td>${escapeHtml(booking.service)}</td>
-                <td>${escapeHtml(booking.message || "-")}</td>
+                <td>${escapeHtml(booking.address || booking.message || "-")}</td>
                 <td>
                     <select class="booking-status" data-booking-id="${booking.id}">
                         ${["new", "confirmed", "completed", "cancelled"].map((status) =>
@@ -253,6 +254,42 @@ function renderPrices() {
         </div>
     `).join("");
 }
+
+const bookingPageFieldKeys = [
+    "bookingTitle", "bookingText", "fullName", "phoneNumber", "selectService",
+    "chooseService", "appointmentDate", "address", "addressPlaceholder", "sendWhatsapp"
+];
+
+function renderBookingPage() {
+    const bookingPage = config.bookingPage || {};
+    for (const language of ["en", "ta"]) {
+        for (const key of bookingPageFieldKeys) {
+            const input = document.getElementById(`${key}${language === "en" ? "En" : "Ta"}`);
+            if (input) input.value = bookingPage[language]?.[key] || "";
+        }
+    }
+}
+
+document.getElementById("saveBookingPage").addEventListener("click", async () => {
+    const bookingPage = { en: {}, ta: {} };
+    for (const language of ["en", "ta"]) {
+        for (const key of bookingPageFieldKeys) {
+            const input = document.getElementById(`${key}${language === "en" ? "En" : "Ta"}`);
+            bookingPage[language][key] = input?.value.trim() || "";
+        }
+    }
+    try {
+        await api("/api/config", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ bookingPage })
+        });
+        config.bookingPage = bookingPage;
+        alert("Booking page saved.");
+    } catch (error) {
+        alert(error.message);
+    }
+});
 
 document.getElementById("savePrices").addEventListener("click", async () => {
     const prices = {};

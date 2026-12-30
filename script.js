@@ -93,8 +93,8 @@ const translations = {
         selectService: "Select Service",
         chooseService: "Choose a service",
         appointmentDate: "Appointment Date",
-        message: "Message",
-        messagePlaceholder: "Tell us more about your requirement",
+        address: "Address",
+        addressPlaceholder: "Enter your full address",
         sendWhatsapp: "Send Booking on WhatsApp",
         contactTitle: "Contact Us",
         contactText: "Let's connect with Deepi's",
@@ -205,8 +205,8 @@ const translations = {
         selectService: "சேவையை தேர்வு செய்யவும்",
         chooseService: "சேவையை தேர்வு செய்யவும்",
         appointmentDate: "அப்பாயிண்ட்மென்ட் தேதி",
-        message: "செய்தி",
-        messagePlaceholder: "உங்கள் தேவையை இங்கே எழுதுங்கள்",
+        address: "முகவரி",
+        addressPlaceholder: "உங்கள் முழு முகவரியை இங்கே எழுதுங்கள்",
         sendWhatsapp: "வாட்ஸ்அப்பில் முன்பதிவு அனுப்பு",
         contactTitle: "தொடர்பு கொள்ள",
         contactText: "டீபி'ஸுடன் தொடர்பு கொள்ளுங்கள்",
@@ -294,10 +294,10 @@ form?.addEventListener("submit", async (event) => {
     const phone = document.getElementById("phone").value.trim();
     const service = document.getElementById("service").value;
     const date = document.getElementById("date").value;
-    const message = document.getElementById("message").value.trim();
+    const address = document.getElementById("address").value.trim();
     const text = currentLanguage === "ta"
-        ? `வணக்கம்! அப்பாயிண்ட்மென்ட் பதிவு செய்ய விரும்புகிறேன்.\n\nபெயர்: ${name}\nதொலைபேசி: ${phone}\nசேவை: ${service}\nதேதி: ${date}\nசெய்தி: ${message}`
-        : `Hello Deepi's! I want to book an appointment.\n\nName: ${name}\nPhone: ${phone}\nService: ${service}\nDate: ${date}\nMessage: ${message}`;
+        ? `வணக்கம்! அப்பாயிண்ட்மென்ட் பதிவு செய்ய விரும்புகிறேன்.\n\nபெயர்: ${name}\nதொலைபேசி: ${phone}\nசேவை: ${service}\nதேதி: ${date}\nமுகவரி: ${address}`
+        : `Hello Deepi's! I want to book an appointment.\n\nName: ${name}\nPhone: ${phone}\nService: ${service}\nDate: ${date}\nAddress: ${address}`;
     const submitButton = form.querySelector('button[type="submit"]');
     const whatsappWindow = window.open("about:blank", "_blank");
     submitButton.disabled = true;
@@ -307,7 +307,7 @@ form?.addEventListener("submit", async (event) => {
         const response = await fetch("/api/bookings", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name, phone, service, date, message })
+            body: JSON.stringify({ name, phone, service, date, address })
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Unable to save booking");
@@ -351,6 +351,15 @@ async function loadWebsiteConfig() {
         const response = await fetch("/api/config", { cache: "no-store" });
         if (!response.ok) return;
         const config = await response.json();
+
+        if (config.bookingPage) {
+            for (const language of ["en", "ta"]) {
+                if (config.bookingPage[language]) {
+                    Object.assign(translations[language], config.bookingPage[language]);
+                }
+            }
+            applyLanguage(currentLanguage);
+        }
 
         const heroImage = document.querySelector(".hero-image img");
         if (heroImage && config.heroImage) heroImage.src = config.heroImage;

@@ -39,6 +39,7 @@
             <button class="tab-button active" type="button" data-tab="bookingsTab">Bookings</button>
             <button class="tab-button" type="button" data-tab="galleryTab">Gallery Photos</button>
             <button class="tab-button" type="button" data-tab="pricesTab">Prices</button>
+            <button class="tab-button" type="button" data-tab="bookingPageTab">Booking Page</button>
             <button class="tab-button" type="button" data-tab="settingsTab">Settings</button>
         </div>
 
@@ -55,7 +56,7 @@
                             <th>Customer</th>
                             <th>Phone</th>
                             <th>Service</th>
-                            <th>Message</th>
+                            <th>Address</th>
                             <th>Status</th>
                             <th>Action</th>
                         </tr>
@@ -91,6 +92,33 @@
             <div class="admin-section-heading"><h2>Service Prices</h2></div>
             <div class="settings-grid" id="priceInputs"></div>
             <button id="savePrices" class="btn" type="button">Save Prices</button>
+        </section>
+
+        <section class="admin-tab" id="bookingPageTab">
+            <div class="admin-section-heading"><h2>Edit Booking Page</h2></div>
+            <div class="settings-grid">
+                <div><label for="bookingTitleEn">Page Title (English)</label><input id="bookingTitleEn" type="text"></div>
+                <div><label for="bookingTitleTa">Page Title (Tamil)</label><input id="bookingTitleTa" type="text"></div>
+                <div><label for="bookingTextEn">Page Subtitle (English)</label><input id="bookingTextEn" type="text"></div>
+                <div><label for="bookingTextTa">Page Subtitle (Tamil)</label><input id="bookingTextTa" type="text"></div>
+                <div><label for="fullNameEn">Full Name Label (English)</label><input id="fullNameEn" type="text"></div>
+                <div><label for="fullNameTa">Full Name Label (Tamil)</label><input id="fullNameTa" type="text"></div>
+                <div><label for="phoneNumberEn">Phone Label (English)</label><input id="phoneNumberEn" type="text"></div>
+                <div><label for="phoneNumberTa">Phone Label (Tamil)</label><input id="phoneNumberTa" type="text"></div>
+                <div><label for="selectServiceEn">Service Label (English)</label><input id="selectServiceEn" type="text"></div>
+                <div><label for="selectServiceTa">Service Label (Tamil)</label><input id="selectServiceTa" type="text"></div>
+                <div><label for="chooseServiceEn">Choose Service Text (English)</label><input id="chooseServiceEn" type="text"></div>
+                <div><label for="chooseServiceTa">Choose Service Text (Tamil)</label><input id="chooseServiceTa" type="text"></div>
+                <div><label for="appointmentDateEn">Date Label (English)</label><input id="appointmentDateEn" type="text"></div>
+                <div><label for="appointmentDateTa">Date Label (Tamil)</label><input id="appointmentDateTa" type="text"></div>
+                <div><label for="addressEn">Address Label (English)</label><input id="addressEn" type="text"></div>
+                <div><label for="addressTa">Address Label (Tamil)</label><input id="addressTa" type="text"></div>
+                <div><label for="addressPlaceholderEn">Address Placeholder (English)</label><input id="addressPlaceholderEn" type="text"></div>
+                <div><label for="addressPlaceholderTa">Address Placeholder (Tamil)</label><input id="addressPlaceholderTa" type="text"></div>
+                <div><label for="sendWhatsappEn">Submit Button (English)</label><input id="sendWhatsappEn" type="text"></div>
+                <div><label for="sendWhatsappTa">Submit Button (Tamil)</label><input id="sendWhatsappTa" type="text"></div>
+            </div>
+            <button id="saveBookingPage" class="btn" type="button">Save Booking Page</button>
         </section>
 
         <section class="admin-tab" id="settingsTab">

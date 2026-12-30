@@ -30,6 +30,32 @@ const defaultStore = {
   phoneNumbers: ["7339639310", "7418069310"],
   ownerName: "V. Deepika",
   heroImage: "images/makeup/image copy 3.png",
+  bookingPage: {
+    en: {
+      bookingTitle: "Book Your Appointment",
+      bookingText: "We are happy to serve you",
+      fullName: "Full Name",
+      phoneNumber: "Phone Number",
+      selectService: "Select Service",
+      chooseService: "Choose a service",
+      appointmentDate: "Appointment Date",
+      address: "Address",
+      addressPlaceholder: "Enter your full address",
+      sendWhatsapp: "Send Booking on WhatsApp"
+    },
+    ta: {
+      bookingTitle: "அப்பாயிண்ட்மென்ட் பதிவு",
+      bookingText: "உங்களுக்கு சேவை செய்ய நாங்கள் மகிழ்கிறோம்",
+      fullName: "பெயர்",
+      phoneNumber: "தொலைபேசி எண்",
+      selectService: "சேவையை தேர்வு செய்யவும்",
+      chooseService: "சேவையை தேர்வு செய்யவும்",
+      appointmentDate: "அப்பாயிண்ட்மென்ட் தேதி",
+      address: "முகவரி",
+      addressPlaceholder: "உங்கள் முழு முகவரியை இங்கே எழுதுங்கள்",
+      sendWhatsapp: "வாட்ஸ்அப்பில் முன்பதிவு அனுப்பு"
+    }
+  },
   gallery: {
     makeup: [
       "images/makeup/image copy 3.png",
@@ -162,10 +188,22 @@ async function initializeSupabaseStore() {
 }
 
 async function readConfig() {
-  if (!useSupabase) return readLocalStore();
-  const rows = await supabaseRequest("site_config?select=data&id=eq.main");
-  if (!rows.length) throw new Error("Supabase site_config row is missing");
-  return rows[0].data;
+  let store;
+  if (!useSupabase) {
+    store = readLocalStore();
+  } else {
+    const rows = await supabaseRequest("site_config?select=data&id=eq.main");
+    if (!rows.length) throw new Error("Supabase site_config row is missing");
+    store = rows[0].data;
+  }
+  return {
+    ...defaultStore,
+    ...store,
+    bookingPage: {
+      en: { ...defaultStore.bookingPage.en, ...(store.bookingPage?.en || {}) },
+      ta: { ...defaultStore.bookingPage.ta, ...(store.bookingPage?.ta || {}) }
+    }
+  };
 }
 
 async function writeConfig(config) {
@@ -336,7 +374,7 @@ const server = http.createServer(async (request, response) => {
         phone: String(body.phone).replace(/\D/g, "").slice(-10),
         service,
         date,
-        message: String(body.message || "").trim().slice(0, 500),
+        address: String(body.address || body.message || "").trim().slice(0, 500),
         status: "new",
         createdAt: new Date().toISOString()
       };
@@ -390,6 +428,20 @@ const server = http.createServer(async (request, response) => {
             return sendJson(response, 400, { error: "Homepage image is too large" });
           }
           store.heroImage = body.heroImage;
+        }
+        if (body.bookingPage && typeof body.bookingPage === "object") {
+          store.bookingPage = store.bookingPage || { en: {}, ta: {} };
+          for (const language of ["en", "ta"]) {
+            if (!body.bookingPage[language] || typeof body.bookingPage[language] !== "object") continue;
+            store.bookingPage[language] = store.bookingPage[language] || {};
+            for (const [key, value] of Object.entries(body.bookingPage[language])) {
+              const maxLength = key === "addressPlaceholder" ? 300 : 160;
+              if (typeof value !== "string" || value.trim().length > maxLength) {
+                return sendJson(response, 400, { error: `Booking page text must be ${maxLength} characters or fewer` });
+              }
+              store.bookingPage[language][key] = value.trim();
+            }
+          }
         }
         if (Array.isArray(body.phoneNumbers)) {
           const phoneNumbers = body.phoneNumbers.slice(0, 5).map((phone) => String(phone).replace(/\D/g, ""));
