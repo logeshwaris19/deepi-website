@@ -72,6 +72,20 @@ if (!fs.existsSync(storeFile)) {
   fs.writeFileSync(storeFile, JSON.stringify(defaultStore, null, 2));
 } else {
   const store = JSON.parse(fs.readFileSync(storeFile, "utf8"));
+  let contactDetailsChanged = false;
+  if (store.whatsappNumber === "917330638310") {
+    store.whatsappNumber = defaultStore.whatsappNumber;
+    contactDetailsChanged = true;
+  }
+  if (Array.isArray(store.phoneNumbers)) {
+    const updatedPhoneNumbers = store.phoneNumbers.map((phone) =>
+      phone === "7330638310" ? "7339639310" : phone
+    );
+    if (updatedPhoneNumbers.some((phone, index) => phone !== store.phoneNumbers[index])) {
+      store.phoneNumbers = updatedPhoneNumbers;
+      contactDetailsChanged = true;
+    }
+  }
   if ((store.gallerySchemaVersion || 0) < defaultStore.gallerySchemaVersion) {
     const newGalleryPhotos = {
       makeup: ["images/makeup/image copy 6.png"],
@@ -83,6 +97,8 @@ if (!fs.existsSync(storeFile)) {
       store.gallery[category] = [...new Set([...currentPhotos, ...photos])];
     }
     store.gallery.makeup = store.gallery.makeup.filter((image) => image !== "images/makeup/image.png");     store.gallery.mehndi = store.gallery.mehndi.filter((image) => image !== "images/mehndi/image copy 6.png");     store.gallery.tailoring = store.gallery.tailoring.filter((image) => image !== "images/tailoring/image copy 6.png");     store.gallerySchemaVersion = defaultStore.gallerySchemaVersion;
+    fs.writeFileSync(storeFile, JSON.stringify(store, null, 2));
+  } else if (contactDetailsChanged) {
     fs.writeFileSync(storeFile, JSON.stringify(store, null, 2));
   }
 }
