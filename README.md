@@ -143,15 +143,33 @@ You can deploy this project directly using Render.
 
 After auto-deploy is enabled, commits pushed to the connected GitHub branch deploy automatically. You do not need to start each deployment manually.
 
-## ⚠️ Storage Information
+## Persistent Admin Data
 
-The current Render free service uses an ephemeral filesystem. Admin updates, uploaded gallery photos, bookings, and price changes are visible while the service is running, but may be lost when it restarts or redeploys. Render persistent disks require a paid web service.
+The app can use Supabase for persistent business settings, gallery images, prices, and bookings. When the Supabase environment variables are not set, local development continues to use `data/store.json`.
 
-For a production website, use persistent storage such as:
+1. Create a Supabase project.
+2. In the Supabase SQL Editor, run:
 
-- PostgreSQL or another managed database for bookings and settings.
-- Cloud image storage for gallery uploads.
-- Persistent disk where supported by the hosting plan.
+   ```sql
+   create table if not exists public.site_config (
+     id text primary key check (id = 'main'),
+     data jsonb not null
+   );
+
+   create table if not exists public.site_bookings (
+     id uuid primary key,
+     data jsonb not null,
+     created_at timestamptz not null default now()
+   );
+
+   alter table public.site_config enable row level security;
+   alter table public.site_bookings enable row level security;
+   ```
+
+3. In Render, add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` under the service's Environment settings. Use the Supabase project URL and its `service_role` key. Keep the key secret; never commit it to GitHub.
+4. Deploy the latest commit. On first startup, the app initializes the Supabase config row from its local store if the table is empty.
+
+Admin changes and bookings are then stored in Supabase and survive Render restarts and deploys. Supabase Free includes 500 MB of database space and can pause projects after a week of inactivity; check the current [Supabase pricing](https://supabase.com/pricing) and usage limits. The existing Render Free filesystem remains temporary for deployments that do not have these Supabase variables configured.
 
 ## 🎯 Project Objectives
 

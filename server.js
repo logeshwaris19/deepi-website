@@ -8,6 +8,12 @@ const dataDirectory = process.env.DATA_DIR
   ? path.resolve(process.env.DATA_DIR)
   : path.join(root, "data");
 const storeFile = path.join(dataDirectory, "store.json");
+const supabaseUrl = process.env.SUPABASE_URL?.replace(/\/+$/, "");
+const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const useSupabase = Boolean(supabaseUrl && supabaseServiceRoleKey);
+if (Boolean(supabaseUrl) !== Boolean(supabaseServiceRoleKey)) {
+  throw new Error("Set both SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to enable Supabase storage");
+}
 const port = Number(process.env.PORT) || 3000;
 const adminPassword = process.env.ADMIN_PASSWORD || "Deepi@2026";
 const sessions = new Map();
@@ -103,12 +109,129 @@ if (!fs.existsSync(storeFile)) {
   }
 }
 
-function readStore() {
+function readLocalStore() {
   return JSON.parse(fs.readFileSync(storeFile, "utf8"));
 }
 
-function writeStore(store) {
+function writeLocalStore(store) {
   fs.writeFileSync(storeFile, JSON.stringify(store, null, 2));
+}
+
+async function supabaseRequest(resource, options = {}) {
+  const response = await fetch(`${supabaseUrl}/rest/v1/${resource}`, {
+    ...options,
+    headers: {
+      apikey: supabaseServiceRoleKey,
+      Authorization: `Bearer ${supabaseServiceRoleKey}`,
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    }
+  });
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error(`Supabase request failed (${response.status}): ${detail}`);
+  }
+  if (response.status === 204) return null;
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
+}
+
+async function initializeSupabaseStore() {
+  if (!useSupabase) return;
+  const rows = await supabaseRequest("site_config?select=data&id=eq.main");
+  if (rows.length) return;
+
+  const localStore = readLocalStore();
+  const { bookings, ...config } = localStore;
+  await supabaseRequest("site_config?on_conflict=id", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify({ id: "main", data: config })
+  });
+  if (bookings.length) {
+    await supabaseRequest("site_bookings", {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify(bookings.map((booking) => ({
+        id: booking.id,
+        data: booking,
+        created_at: booking.createdAt
+      })))
+    });
+  }
+}
+
+async function readConfig() {
+  if (!useSupabase) return readLocalStore();
+  const rows = await supabaseRequest("site_config?select=data&id=eq.main");
+  if (!rows.length) throw new Error("Supabase site_config row is missing");
+  return rows[0].data;
+}
+
+async function writeConfig(config) {
+  if (!useSupabase) {
+    writeLocalStore({ ...readLocalStore(), ...config });
+    return;
+  }
+  const { bookings, ...data } = config;
+  await supabaseRequest("site_config?on_conflict=id", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify({ id: "main", data })
+  });
+}
+
+async function listBookings() {
+  if (!useSupabase) return readLocalStore().bookings;
+  const rows = await supabaseRequest("site_bookings?select=data&order=created_at.desc");
+  return rows.map((row) => row.data);
+}
+
+async function createBooking(booking) {
+  if (!useSupabase) {
+    const store = readLocalStore();
+    store.bookings.unshift(booking);
+    writeLocalStore(store);
+    return;
+  }
+  await supabaseRequest("site_bookings", {
+    method: "POST",
+    headers: { Prefer: "return=minimal" },
+    body: JSON.stringify({ id: booking.id, data: booking, created_at: booking.createdAt })
+  });
+}
+
+async function updateBookingStatus(id, status) {
+  if (!useSupabase) {
+    const store = readLocalStore();
+    const booking = store.bookings.find((item) => item.id === id);
+    if (!booking) return null;
+    booking.status = status;
+    writeLocalStore(store);
+    return booking;
+  }
+  const rows = await supabaseRequest(`site_bookings?select=data&id=eq.${encodeURIComponent(id)}`);
+  if (!rows.length) return null;
+  const booking = { ...rows[0].data, status };
+  await supabaseRequest(`site_bookings?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    headers: { Prefer: "return=minimal" },
+    body: JSON.stringify({ data: booking })
+  });
+  return booking;
+}
+
+async function deleteBooking(id) {
+  if (!useSupabase) {
+    const store = readLocalStore();
+    store.bookings = store.bookings.filter((item) => item.id !== id);
+    writeLocalStore(store);
+    return;
+  }
+  await supabaseRequest(`site_bookings?id=eq.${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    headers: { Prefer: "return=minimal" }
+  });
 }
 
 function sendJson(response, statusCode, body) {
@@ -173,7 +296,7 @@ const server = http.createServer(async (request, response) => {
     }
 
     if (request.method === "GET" && pathname === "/api/config") {
-      const store = readStore();
+      const store = await readConfig();
       return sendJson(response, 200, {
         whatsappNumber: store.whatsappNumber,
         phoneNumbers: store.phoneNumbers,
@@ -207,7 +330,6 @@ const server = http.createServer(async (request, response) => {
           parsedDate.toISOString().slice(0, 10) !== date || date < indiaToday) {
         return sendJson(response, 400, { error: "Choose a valid future appointment date" });
       }
-      const store = readStore();
       const booking = {
         id: crypto.randomUUID(),
         name,
@@ -218,41 +340,37 @@ const server = http.createServer(async (request, response) => {
         status: "new",
         createdAt: new Date().toISOString()
       };
-      store.bookings.unshift(booking);
-      writeStore(store);
+      await createBooking(booking);
       return sendJson(response, 201, { booking });
     }
 
     if (pathname.startsWith("/api/")) {
       if (!authorized(request)) return sendJson(response, 401, { error: "Unauthorized" });
-      const store = readStore();
 
       if (request.method === "GET" && pathname === "/api/bookings") {
-        return sendJson(response, 200, { bookings: store.bookings });
+        return sendJson(response, 200, { bookings: await listBookings() });
       }
 
       if (request.method === "PATCH" && pathname.startsWith("/api/bookings/")) {
         const id = pathname.split("/").pop();
-        const booking = store.bookings.find((item) => item.id === id);
-        if (!booking) return sendJson(response, 404, { error: "Booking not found" });
         const body = await readJson(request);
         if (!["new", "confirmed", "completed", "cancelled"].includes(body.status)) {
           return sendJson(response, 400, { error: "Invalid status" });
         }
-        booking.status = body.status;
-        writeStore(store);
+        const booking = await updateBookingStatus(id, body.status);
+        if (!booking) return sendJson(response, 404, { error: "Booking not found" });
         return sendJson(response, 200, { booking });
       }
 
       if (request.method === "DELETE" && pathname.startsWith("/api/bookings/")) {
         const id = pathname.split("/").pop();
-        store.bookings = store.bookings.filter((item) => item.id !== id);
-        writeStore(store);
+        await deleteBooking(id);
         return sendJson(response, 200, { success: true });
       }
 
       if (request.method === "PUT" && pathname === "/api/config") {
         const body = await readJson(request);
+        const store = await readConfig();
         if (typeof body.ownerName === "string") {
           const ownerName = body.ownerName.trim();
           if (!ownerName || ownerName.length > 80) {
@@ -300,7 +418,7 @@ const server = http.createServer(async (request, response) => {
             }
           }
         }
-        writeStore(store);
+        await writeConfig(store);
         return sendJson(response, 200, { success: true });
       }
     }
@@ -325,9 +443,18 @@ const server = http.createServer(async (request, response) => {
   }
 });
 
-server.listen(port, "0.0.0.0", () => {
-  console.log(`Deepi's website running at http://localhost:${port}`);
-  if (!process.env.ADMIN_PASSWORD) {
-    console.log("Using development admin password: Deepi@2026");
-  }
+async function startServer() {
+  await initializeSupabaseStore();
+  server.listen(port, "0.0.0.0", () => {
+    console.log(`Deepi's website running at http://localhost:${port}`);
+    if (!process.env.ADMIN_PASSWORD) {
+      console.log("Using development admin password: Deepi@2026");
+    }
+    if (useSupabase) console.log("Persistent Supabase storage is enabled.");
+  });
+}
+
+startServer().catch((error) => {
+  console.error("Unable to initialize persistent storage:", error);
+  process.exitCode = 1;
 });
