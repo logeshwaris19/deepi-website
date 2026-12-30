@@ -141,11 +141,11 @@ You can deploy this project directly using Render.
 7. Wait for deployment to complete.
 8. Open your live website using the Render URL.
 
+After auto-deploy is enabled, commits pushed to the connected GitHub branch deploy automatically. You do not need to start each deployment manually.
+
 ## ⚠️ Storage Information
 
-The current Render free service uses an ephemeral filesystem.
-
-This means uploaded gallery photos, booking information, and price changes may be lost when the service restarts or redeploys.
+The current Render free service uses an ephemeral filesystem. Admin updates, uploaded gallery photos, bookings, and price changes are visible while the service is running, but may be lost when it restarts or redeploys. Render persistent disks require a paid web service.
 
 For a production website, use persistent storage such as:
 
